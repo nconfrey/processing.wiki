@@ -1,8 +1,45 @@
+## Textures
+
+All images in Processing are backed up by OpenGL [textures](http://www.learnopengl.com/#!Getting-started/Textures). By default, Processing uses the highest-quality texture filtering mode: GL_LINEAR_MIPMAP_LINEAR for the minification filter with mipmaps, GL_LINEAR for the magnification filter, and [anisotropic](https://www.opengl.org/registry/specs/EXT/texture_filter_anisotropic.txt) filtering if supported by the hardware. This combination is denoted as trilinear because of the LINEAR_MIPMAP_LINEAR and GL_LINEAR options. The mipmap generation can be disabled using the hint() function:
+
+```java
+hint(DISABLE_TEXTURE_MIPMAPS);
+```
+
+There is no corresponding PApplet method to change the filtering options, however the renderer class, PGraphicsOpenGL, exposes a function that can be used for that purpose, called textureSampling(int mode), where mode can take the values 2 (nearest), 3 (linear), 4 (bilinear), and 5 (trilinear):
+
+```java
+PImage img;
+boolean highq = true;
+
+void setup() {
+  img = loadImage("moonwalk.jpg");
+}
+
+void draw() {
+  translate(0, 0, -500);
+  rotateX(QUARTER_PI);
+  image(img, 0, 0);
+}
+
+void keyPressed() {
+  if (highq) {
+    hint(DISABLE_TEXTURE_MIPMAPS);
+    ((PGraphicsOpenGL)g).textureSampling(2);
+    highq = false;
+  } else {    
+    hint(ENABLE_TEXTURE_MIPMAPS);
+    ((PGraphicsOpenGL)g).textureSampling(5);
+    highq = true;
+  }
+}
+```
+
 ## Using the low-level OpenGL functions
 
 Generally, this should be only considered a last-ditch way to get at a particular GL-specific feature. It can make your code incompatible with everything else (such as future versions of Processing or other 3D renderers) and will confuse the hell outta people when you post your code to the web. Again, if this works for you great, but if not, we aren't responsible. If you want to write code for Java and JOGL, then find yourself a good Java IDE and get JOGL installed, Processing is probably not the way to do it because that's the kind of confusing mess we're trying to insulate you from.
 
-Due to the changes in the OpenGL renderer from Processing 1.x to 2.x, the way to access the low-level functions is different
+Due to the changes in the OpenGL renderer from Processing 1.x to 2.x, the way to access the low-level functions is quite different between the two.
 
 Processing 1.x
 --------------
