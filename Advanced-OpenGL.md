@@ -305,5 +305,5 @@ void copyMatrices() {
 Processing 3.x
 --------------
 
-All of the above should apply for Processing 3.x up to the 3.0a5 release but in 3.0a9 we upgraded to JOGL [2.3.1](http://jogamp.org/wiki/index.php/Release_2.3.1), which introduced some [API changes](http://jogamp.org/deployment/v2.3.1/archive/API-Changes/). Most noticeably, the package javax.media was replaced by com.jogamp. All the previous examples for 2.x should work in 3.0a9 and newer after making that change.
+All of the above should apply for Processing 3.x up to the 3.0a5 release but in 3.0a9 we upgraded to JOGL [2.3.1](http://jogamp.org/wiki/index.php/Release_2.3.1), which introduced some [API changes](http://jogamp.org/deployment/v2.3.1/archive/API-Changes/semver-jogl-2.3.0-2.3.1.txt). Most noticeably, the package javax.media was replaced by com.jogamp. All the previous examples for 2.x should work in 3.0a9 and newer after making that change.
 
