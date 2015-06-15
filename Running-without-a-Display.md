@@ -18,3 +18,8 @@ Finally, run a sketch that's been exported as a Linux application from the PDE.
 ### Why? 
 
 It's necessary to use the virtual frame buffer because it would require a truly ridiculous amount of work to make Processing so general that it could be done without a display. This would involve a great deal of code and abstraction that simply doesn't make sense when 99.9999% of the code created with Processing will be run with a display. Happily, this method works well and prevents us from needing to double the size of `PApplet`.
+
+
+### Headless Mode
+
+Another option is to mess with the command line parameters that launch Java. If you add `-Djava.awt.headless=true` to the line that runs the `java` command, that may be all you need. Read more about Java's Headless Mode [here](http://www.oracle.com/technetwork/articles/javase/headless-136834.html). For most cases, this is less likely to work, but may provide clues for how to get a more complicated sketch running on your machine.
