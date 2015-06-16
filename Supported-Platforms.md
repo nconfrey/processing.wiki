@@ -77,65 +77,8 @@ Java on Mac OS X has always dragged behind other platforms.
 
 #### Retina Support
 
-For the 2.0b8 release, some initial work has been done to support
-Apple's “Retina” displays. This is not ready for prime time (it should
-be considered "alpha" quality or worse), but please help test it (and
-[file issues](https://github.com/processing/processing/issues) on
-Github) so that it's ready for the final 2.0 release. While this code
-will be in 2.0b8, please test by using the source from Github because
-this is an area undergoing active development. *To be clear, Retina
-support is not available/usable in 2.0b7 or earlier. Even once 2.0b8 is
-available, please use the source from Git for testing.*
-
-To make use of the retina-enabled renderer, use the following on an OS X
-machine with a retina display:
-
-``` {.processing}
-size(960, 540, "processing.core.PGraphicsRetina2D");
-```
-
-Generally, this should give you nice 2D graphics (smoother type, sharper
-images if large versions are loaded). If you find quirks, please file an
-issue on Github.
-
-The goal for the retina version is that everything runs unchanged, but
-this also means that pixel-related operations will produce ugly results,
-because they use "low" resolution pixels. This is a list of pixel
-operations:
-
--   get() and set()
--   loadPixels(), updatePixels()
--   filter()
--   saveFrame() (and save() in some circumstances)
--   copy() and blend()
--   mask()
-
-To improve rendering quality with pixel operations, use:
-
-``` {.processing}
-hint(ENABLE_RETINA_PIXELS);
-```
-
-inside your setup() method. This indicates to Processing "I understand
-this is a retina display, and that all pixel operations will be 2x the
-size". This will cause pixel operations to instead work in a "doubled"
-coordinate space. For the 960x540 example used above, that means that
-calling loadPixels() will produce a pixels[] array that's 1920x1080
-pixels. Or that get(0, 0, 960, 540) will only return the upper left
-quarter of the sketch image. But saveFrame() will also give you nice,
-accurate 1920x1080 images instead of the "fuzzy" 960x540 version that
-you get without the hint().
-
-This needs a lot of testing, so please help. There may be many bugs.
-
-The long size() command used above is just because this feature is in
-testing. For the final release, Processing will automatically detect
-retina support and choose the correct renderer. (It doesn't now because
-it's not been tested enough, and we don't want to break something
-major.)
-
-There is no OpenGL support, and we have no idea if/when that will
-happen. It will depend on the progress of the JOGL and LWJGL projects.
+For 3.0 alpha 10 and later, use the `pixelDensity()` command to enable 
+super-crisp rendering on retina displays. [See here](http://beta.processing.org/reference/pixelDensity_.html) for the reference.
 
 Linux
 =====
