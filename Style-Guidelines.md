@@ -147,6 +147,13 @@ If importing many items inside a single package, consider using *. Please don’
 Where possible, make sure text files checked into the repo are text files, and are marked as such so they can use the correct encoding for the platform. Right now, we’re not doing this consistently in the repo, but if possible, this would be helpful.
 
 
+## Copyrights and Attribution
+
+* Copyright will be assigned to [The Processing Foundation](http://foundation.processing.org/). This is our non-profit entity that supports the work. If you don't want to assign copyright, you cannot contribute. If you *cannot* assign copyright (meaning that it's not your code, it's another license, etc), then *do not* contribute.
+
+* Skip the bylines on source. Your code will be reworked so much by the time it's actually used that it just doesn't make sense. The commit history will tell a more accurate story anyway.
+
+
 ## Philosophical
 
 * **Inner classes** don’t reach in and reference inner classes from classes not in the same file.
