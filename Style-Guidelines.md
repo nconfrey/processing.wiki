@@ -9,12 +9,13 @@ Always spaces, two of them. Never tabs.
 ## Spacing
 
 * Always a space after `if`. Use `if (blah)` not `if(blah)`. Example if/else block:
+```
     if (blah) {
       // yes like this
     } else {
       // something besides
     }
-
+```
 * No single line `if` blocks
 ```
 if (this) something
