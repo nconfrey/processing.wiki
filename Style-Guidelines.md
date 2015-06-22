@@ -137,7 +137,7 @@ When I was a young developer, I did crap like this too. Don't be like me:
    else               return fromAngle(parent.random(PConstants.TWO_PI),target);
 ```
 
-Don’t do stack up declarations and definitions:
+Don’t stack up declarations and definitions:
 ```
 public static final int STATUS_EMPTY = 100, STATUS_COMPILER_ERR = 200,
 STATUS_WARNING = 300, STATUS_INFO = 400, STATUS_ERR = 500;
