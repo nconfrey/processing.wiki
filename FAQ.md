@@ -125,10 +125,12 @@ While working on DBN, Ben developed several experimental versions that included 
 
 At the time (between 1998-2000), work at the ACG was usually developed via sketches written in Java and later moved to applications written in C++ using OpenGL. We were interested in melding the idea of "sketching" in code with the pedagogical aspect of DBN. Development of Processing began formally in the Spring of 2001 with discussions between Casey and Ben about API and feature set, and the first few versions of Processing (releases 0001, 0003, and 0005) were used in August 2001 at a [workshop](http://dbn.media.mit.edu/workshops/musabi/) at Musashino Art University in Japan.
 
-#### Why is Processing Connecting to the Network?
+#### Checking for updates, or “why is Processing connecting to the network?”
 
 After you double-click Processing, it will check the site for updates. This is helpful so that we can keep people aware of the frequent updates to Processing.
 
 In so doing, it also sends a random number that identifies yours as a unique machine (but sends no personal information to us). This really helps us get a general idea of how many people are using the software, which is really important for things like writing grants so that we can keep Processing free.
 
-If the network connection causes you trouble, it can be shut off inside the Preferences window.
+Starting with Processing 3, we also send a list of what Libraries, Modes, and Tools that you have installed. We added this because we had trouble during the 3.0 release process because we had no information about what's used most commonly across the hundreds of thousands of people who use Processing. This made it difficult to figure out where to concentrate what little volunteer time we had toward helping authors of contributions to get them updated, or knowing when we might need to pick up the slack if an author had disappeared.
+
+If the network connection causes you trouble, or if you're ~exceptionally paranoid~uncomfortable with sharing such information, it can be shut off inside the Preferences window.
