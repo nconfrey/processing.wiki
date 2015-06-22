@@ -30,14 +30,19 @@ if (this) {
 }
 ```
 * No spaces inside parens. 
-* `if( blah )  // BAD`
-* `if ( blah ){  // BADDER`
-* `if (blah) {  // good`
-
+```
+if( blah )  // BAD
+if ( blah ){  // BADDER
+if (blah) {  // good
+```
 * Use a space after the paren and before the curly brace: 
-`if (blah) {` 
+```
+if (blah) {
+``` 
 not 
-`if (blah){`
+```
+if (blah){
+```
 
 * An empty block should be `{ }` not `{}` or
 ```
@@ -57,6 +62,7 @@ if (emptyBlock) {
 
 * Use spaces before/after use of +
  * `String s = "this is an " + "excessive use " + "of quotes to demonstrate concatenation.";`
+ * `String s = "this is the "+adjective+" wrong way "+exclamation+" and is tough to read";`
 
 
 ## Brace yourself
