@@ -57,8 +57,11 @@ Java on Mac OS X has always dragged behind other platforms.
     -   The download size is larger, because an entire JRE has to be
         embedded.
 
--   The key conventions in OS X are closer to other programmer's editors
-    on OS X (TextWrangler, Eclipse, etc). This makes some people
+- Apple has long since discontinued support for their version of Java that was used on older versions of Processing. In fact, it won't even be available in future versions of OS X. As such, it's especially important to move things from Processing 1.x and 2.x up to 3.0. More information, straight from [the horse's mouth](https://developer.apple.com/library/prerelease/mac/releasenotes/General/rn-osx-10.11/index.html):
+  > OS X v10.11 is the last major release of OS X that will support the previously deprecated Java 6 runtime and tools provided by Apple. Applications or features that depend upon Java 6 may not function properly or will not launch when Java 6 is removed.
+
+-   The key conventions in Processing are closer to other programmer's editors
+    on OS X (TextWrangler, Eclipse, etc) than other OS X defaults. This makes some people
     unhappy. Those people can manually edit preferences.txt (its
     location is listed in the Preferences window) to change a line or
     two:
@@ -157,10 +160,6 @@ possible issues should initially be reported to the package maintainer.
 Java Versions
 =============
 
-Starting with Processing 2.1 (and the source code as of October 2013),
-we're moving to Java 7 (update 40 or later) from Oracle on all
-platforms. Going forward, this is the minimum required version.
-
 Across all platforms, Processing uses an embedded version of Java 7, so
 no additional installation is necessary.
 
@@ -183,7 +182,6 @@ any of the Java 7 and Java 8 language features. Please help us fix this.
 Advanced users can always make use of Java 8 features from another IDE.
 If you're such a person and you find a problem, please help us by
 [submitting a fix](http://github.com/processing/processing).
-
 
 ### Java 9 
 
