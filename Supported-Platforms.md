@@ -1,3 +1,5 @@
+This page describes our relationship to Mac OS X, Windows, and GNU/Linux. Scroll to the bottom, and you can even read about different versions of Java.
+
 The Processing Development Environment (PDE) is currently tested on:
 
 1.  Mac OS X 10.10 (and a little 10.9)
@@ -160,28 +162,15 @@ possible issues should initially be reported to the package maintainer.
 Java Versions
 =============
 
-Across all platforms, Processing uses an embedded version of Java 7, so
-no additional installation is necessary.
+Across all platforms, Processing has its own copy of Java embedded, so it's never necessary to install Java to use Processing. 
 
-Note that the preprocessor does not support Java 7 language/syntax
-features, and there are no plans to implement them. [Care to
-contribute?](http://github.com/processing/processing)
+We [don't yet support](https://github.com/processing/processing/issues/3054) any of the Java 7 and Java 8 language features. [Please help us fix this.](http://github.com/processing/processing). Advanced users (loosely defined as “people who know that such things exist”) can always make use of Java 7 and 8 features from another IDE.
 
-Users should never have to install Java, because it's embedded with
-Processing itself. Reinstalling Java will generally be a useless
-exercise, unless you've messed with the files and folders in the
-Processing download.
+People often reinstall Java when they have problems with Processing. That won't help anything, unless you've messed with the files and folders in the Processing download.
 
 ### Java 8
 
-Processing 3 uses Java 8. 
-Starting April 2015, Oracle will no longer be fixing bugs in Java 7, so we had to make the switch.
-
-We [don't yet support](https://github.com/processing/processing/issues/3054) 
-any of the Java 7 and Java 8 language features. Please help us fix this.
-Advanced users can always make use of Java 8 features from another IDE.
-If you're such a person and you find a problem, please help us by
-[submitting a fix](http://github.com/processing/processing).
+Processing 3 uses Java 8. Starting in April 2015, Oracle is no longer be fixing bugs in Java 7, so we had to make the switch.
 
 ### Java 9 
 
