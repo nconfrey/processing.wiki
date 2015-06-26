@@ -16,9 +16,10 @@ Changes in Processing 3.0
 
 ### The Big Stuff
 
--   **x** 
+-   **New editor** - The main editor window now includes:
+   - 
 
--   **y** – 
+-   **High-res display support** – New methods `pixelDensity()` and `displayDensity()` make it easier to create sketches that will run nicely on high-res ("Retina") displays. It sounds so simple when I put it like that, but this is a really big deal.
 
 -   **z** – 
 
@@ -28,13 +29,21 @@ Changes in Processing 3.0
 
 
 
-### Added and Improved
+### New
 
-- x
+- `fullScreen()` method makes it much easier to run sketches in, well, full-screen mode.
+
+- The PVector class now supports chaining methods.
+
+- Updated application icons.
 
 
 
-### Changed and Removed
+### Changed
+
+- `smooth()` and `noSmooth()` can only be used in `setup()`, and only once per sketch.
+
+### Removed
 
 - x
 
