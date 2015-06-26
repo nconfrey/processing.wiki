@@ -18,12 +18,16 @@ Changes in Processing 3.0
 
 ### The Big Stuff
 
--   **New editor** - The main editor window now includes:
-   - 
+- **New editor** — The main editor window now includes:
+   - autocomplete! (can be activated in Preferences)
 
--   **High-res display support** – New methods `pixelDensity()` and `displayDensity()` make it easier to create sketches that will run nicely on high-res ("Retina") displays. It sounds so simple when I put it like that, but this is a really big deal.
+- **High-res display support** — New methods `pixelDensity()` and `displayDensity()` make it easier to create sketches that will run nicely on high-res ("Retina") displays. It sounds so simple when I put it like that, but this is a really big deal.
 
--   **PApplet is gone** – PApplet is no longer the base class name, so any sketches that reference it will need to be updated.
+- **PApplet is gone** — PApplet is no longer the base class name, so any sketches that reference it will need to be updated.
+
+- **Unified Contributions Manager** — We used to have separate windows for installing Libraries, Modes, and Tools. Now a single "Contributions Manager" helps you manage installation and updates for all of these contributions by third-party authors, plus Examples!
+
+- **Sketchbook Migration** — If you already have a (2.x) sketchbook, 3.0 will ask if you want to create a new, 3.0-specific sketchbook, or share the existing one. [xxxx add link to new page on this matter]
 
 
 
@@ -48,6 +52,8 @@ Changes in Processing 3.0
 ### Changed
 
 - `smooth()` and `noSmooth()` can only be used in `setup()`, and only once per sketch.
+
+- The sound library is now an external library that must be installed separately.
 
 ### Removed
 
