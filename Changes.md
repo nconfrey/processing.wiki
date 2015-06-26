@@ -1,8 +1,6 @@
-This page is now fairly ancient, seeing as we're making serious headway
-with version 3 at the time of writing (17:34, 16 August 2014 (UTC)), and
-this page is still going on about version 2! If you're here out of
-historical interest, then enjoy. If not, go
-[here](https://github.com/processing/processing/blob/master/build/shared/revisions.txt).
+> This document summarizes major changes in Processing through version 2.0. If you are using version 3.0, please instead reference [Changes in 3.0](https://github.com/processing/processing/wiki/Changes-in-3.0).
+
+***
 
 This used to work and now it doesn't
 ------------------------------------
