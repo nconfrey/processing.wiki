@@ -207,9 +207,9 @@ When possible, it's better to use folders to determine which files are copied. I
 
 As with the properties in the `export.txt` file, these can be optionally separated to distinguish exports between 32 and 64 bit versions of an operating system. However, only one folder will ever be used at a time for the classpath. This means that if you provide a specific `library/windows64` folder, the `library/windows` folder will not be used when exporting applications for 64 bit Windows.
 
-## <a name='DescribingYourLibrary'/>Describing Your Library -- library.properties</a>
+## <a name='DescribingYourLibrary'/>Describing Your Library – library.properties</a>
 
-Processing 2.0 will support installing libraries from within the PDE. To make the installation of your library as easy as possible, you should add a file named `library.properties` to the base directory of your library. For example, if we were to extract `sonia.zip`, we should see the following file structure:
+Processing 2.0+ supports installing libraries from within the PDE using the Contribution Manager. To make the installation of your library possible, you must add a file named `library.properties` to the base directory of your library. For example, if we were to extract `sonia.zip`, we should see the following file structure:
 
 ```
 sonia/library.properties
@@ -226,20 +226,20 @@ In `library.properties`, you should include the following attributes:
 name = Most Pixels Ever
 
 # List of authors. Links can be provided using the syntax [author name](url).
-authorList = [Daniel Shiffman](http://www.shiffman.net/) and Chris Kairalla
+authors = [Daniel Shiffman](http://www.shiffman.net/) and Chris Kairalla
 
 # A web page for your library, NOT a direct link to where to download it.
 url = http://www.mostpixelsever.com/
 
-# The category of your library, must be one (or many) of the following:
+# The category (or categories) of your library, must be from the following list:
 #   "3D"            "Animation"     "Compilations"      "Data"          
 #   "Fabrication"   "Geometry"      "GUI"               "Hardware"      
 #   "I/O"           "Language"      "Math"              "Simulation"    
 #   "Sound"         "Utilities"     "Typography"        "Video & Vision"
 # 
 # If a value other than those listed is used, your library will listed as 
-# "Other".
-category = Hardware
+# "Other". Many categories must be comma-separated.
+categories = Hardware
 
 # A short sentence (or fragment) to summarize the library's function. This will 
 # be shown from inside the PDE when the library is being installed. Avoid 
@@ -265,7 +265,7 @@ paragraph =
 version = 22  # This must be parsable as an int
 
 # The version as the user will see it. If blank, the version attribute will be 
-# used here.
+# used here. This should be a single word, with no spaces.
 prettyVersion = 0.98a  # This is treated as a String
 
 # The min and max revision of Processing compatible with your library.
@@ -283,11 +283,11 @@ maxRevision = 227
 
 Starting with Processing 2.0, libraries that are advertised on [Processing's website](http://processing.org/reference/libraries/) also have the option of being advertised through the PDE. To support this, you'll need to include a `library.properties` file with your library and make a few changes to how it's hosted on your server.
 
-First, you must include the following attributes in `library.properties`: 
+You must include the following attributes in `library.properties`: 
 * `name`
-* `authorList`
+* `authors`
 * `url`
-* `category`
+* `categories`
 * `sentence`
 * `version`
 
@@ -311,14 +311,14 @@ When you want to release a new version of your library, here's what you'll need 
 ### Option 1: Manual Update
 1. Update your `library.properties` file inside your `.zip`
   * Increment the value of `version`. This is an integer that we'll use to check for updates. You can think of it as a counter, counting the total number of releases you've had.
-  * Write whatever you want for the new value of `prettyVersion`.
+  * Write whatever you want for the new value of `prettyVersion` (as long as it's a single word with no spaces).
 1. Copy your latest release to the static address you gave us earlier (e.g. http://www.example.com/awesomelib.zip)
 1. Copy the `library.properties` file from your latest release to a `.txt` file hosted at an address by the same name as your `.zip`, except instead ending in `.txt` (e.g. http://www.example.com/awesomelib.txt)
 
 ### Option 2: Update using the [Eclipse Library Template](https://github.com/processing/processing-templates/wiki/Eclipse-Library-Template)
 1. Update your `build.properties` file from the `resources` folder.
   * Increment the value of `library.version`. This is an integer that we'll use to check for updates. You can think of it as a counter, counting the total number of releases you've had.
-  * Write whatever you want for the new value of `library.prettyVersion`.
+  * Write whatever you want for the new value of `library.prettyVersion` (as long as it's a single word with no spaces).
 1. Recompile the project using the Ant script. This will generate the appropriate files in the `distribution/name-version/download` folder.
 1. Copy your latest release and properties files to the static address you gave us earlier (e.g. http://www.example.com/awesomelib.zip and http://www.example.com/awesomelib.txt)
 
