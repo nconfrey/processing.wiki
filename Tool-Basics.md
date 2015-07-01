@@ -23,7 +23,7 @@ public class DestructiveTool implements Tool {
 }
 ```
 
-Remember to compile the tool with compliance to java version 1.6 (`javac -source 1.6 -target 1.6`) or your tool will make PDE freeze on startup.
+Remember to compile the tool with compliance to java version 1.7 (`javac -source 1.7 -target 1.7`) or your tool will make PDE freeze on startup.
 
 All tools must implement the `Tool` interface from the `processing.core.app.tools` package. It's important to note that in order for an exported tool to appear in the Tools menu, the class implementing `Tool` cannot reside in the default package.
 
@@ -110,9 +110,9 @@ The `tool` folder contains the tool's `.jar` file (and if necessary, any additio
 
 See the [Eclipse Tool Template](https://github.com/processing/processing-templates/wiki/Eclipse-Tool-Template) for information on compiling a JAR for your tool.
 
-## Describing Your Tool -- tool.properties
+## Describing Your Tool – tool.properties
 
-Processing 2.0 will support installing tools from within the PDE. To make the installation of your tool as easy as possible, you should add file named `tool.properties` to the base directory of your tool. For example, if we were to extract `ColorSelectorPlusTool.zip`, we should see the following file structure:
+Processing 2.0+ will support installing tools from within the PDE using the Contribution Manager. To make the installation of your tool possible, you must add file named `tool.properties` to the base directory of your tool. For example, if we were to extract `ColorSelectorPlusTool.zip`, we should see the following file structure:
 ```
 ColorSelectorPlusTool/tool.properties
 ColorSelectorPlusTool/tool/ColoSelectorPlusTool.jar
@@ -126,18 +126,19 @@ In `tool.properties`, you should include the following attributes:
 name = HelloTool
 
 # List of authors. Links can be provided using the syntax [author name](url).
-authorList = [Your Name](http://yoururl.com)
+authors = [Your Name](http://yoururl.com)
 
 # A web page for your tool, NOT a direct link to where to download it.
 url = http://yourtoolname.com
 
-# The category of your tool, must be one (or many) of the following:
+# The category (or categories) of your tool, must be from the following list:
 #   "3D"            "Animation"     "Compilations"      "Data"          
 #   "Fabrication"   "Geometry"      "GUI"               "Hardware"      
 #   "I/O"           "Language"      "Math"              "Simulation"    
 #   "Sound"         "Utilities"     "Typography"        "Video & Vision"
 # 
-# If a value other than those listed is used, your tool will listed as "Other".
+# If a value other than those listed is used, your library will listed as 
+# "Other". Many categories must be comma-separated.
 category = Other
 
 # A short sentence (or fragment) to summarize the tool's function. This will be
@@ -157,7 +158,6 @@ paragraph =
 # same syntax as for authors. 
 # That is, [here is a link to Processing](http://processing.org/)
 
-
 # A version number that increments once with each release. This is used to 
 # compare different versions of the same tool, and check if an update is 
 # available. You should think of it as a counter, counting the total number of 
@@ -165,19 +165,30 @@ paragraph =
 version = 1  # This must be parsable as an int
 
 # The version as the user will see it. If blank, the version attribute will be 
-# used here.
+# used here. This should be a single word, with no spaces.
 prettyVersion = 0.1.1  # This is treated as a String
+
+# The min and max revision of Processing compatible with your tool.
+# Note that these fields use the revision and not the version of Processing, 
+# parsable as an int. For example, the revision number for 2.2.1 is 227. 
+# You can find the revision numbers in the change log: https://raw.githubusercontent.com/processing/processing/master/build/shared/revisions.txt
+# Only use maxRevision (or minRevision), when your tool is known to break in a 
+# later (or earlier) release. Otherwise, use the default value 0.
+minRevision = 0
+maxRevision = 227
 ```
 ## Advertising Your Tool
 Starting with Processing 2.0, tools that are advertised on [Processing's website](http://processing.org/reference/tools) also have the option of being advertised through the PDE. To support this, you'll need to include a `tool.properties` file with your tool and make a few changes to how it's hosted on your server.
 
 First, you must include the following attributes in `tool.properties`: 
 * `name`
-* `authorList`
+* `authors`
 * `url`
-* `category`
+* `categories`
 * `sentence`
 * `version`
+
+You should also set the `minRevision` and `maxRevision` attributes to indicate the Processing revisions compatible with your tool. Note that these fields use the [revision](https://raw.githubusercontent.com/processing/processing/master/build/shared/revisions.txt) and not the version of Processing (e.g. the revision number for 2.2.1 is 227). Only use `maxRevision` (or `minRevision`), when your tool is known to break in a later (or earlier) release. Otherwise, use the default value `0`.
 
 You'll also need to provide a static link to the latest version of your tool, and host a copy of your `tool.properties` alongside it. The result on your server should look something like this:
 ```
@@ -189,19 +200,20 @@ Once everything is in place, send your static links to the Processing Librarian:
 On our end, we'll only record the location of `awesometool.txt`, and we'll assume that a copy of the tool file is hosted at an address by the same name, except ending in `zip`. Each day, a script on processing.org will scrape the information from all the .txt files and aggregate it into a single file, which is then used by each user to browse what's available and check for updates. Even if your tool is not being advertised, you should still include the `tool.properties` file inside your zip.
 
 ## Releasing An Update
+
 When you want to release a new version of your tool, here's what you'll need to do:
 
 ### Option 1: Manual Update
 1. Update your `tool.properties` file inside your `.zip`
   * Increment the value of `version`. This is an integer that we'll use to check for updates. You can think of it as a counter, counting the total number of releases you've had.
-  * Write whatever you want for the new value of `prettyVersion`.
+  * Write whatever you want for the new value of `prettyVersion` (as long as it's a single word with no spaces).
 1. Copy your latest release to the static address you gave us earlier (e.g. http://www.example.com/awesometool.zip)
 1. Copy the `tool.properties` file from your latest release to a `.txt` file hosted at an address by the same name as your `.zip`, except instead ending in `.txt` (e.g. http://www.example.com/awesometool.txt)
 
 ### Option 2: Update using the [Eclipse Tool Template](https://github.com/processing/processing-templates/wiki/Eclipse-Tool-Template)
 1. Update your `build.properties` file from the `resources` folder.
   * Increment the value of `tool.version`. This is an integer that we'll use to check for updates. You can think of it as a counter, counting the total number of releases you've had.
-  * Write whatever you want for the new value of `tool.prettyVersion`.
+  * Write whatever you want for the new value of `tool.prettyVersion` (as long as it's a single word with no spaces).
 1. Recompile the project using the Ant script. This will generate the appropriate files in the `distribution/name-version/download` folder.
 1. Copy your latest release and properties files to the static address you gave us earlier (e.g. http://www.example.com/awesometool.zip and http://www.example.com/awesometool.txt)
 
